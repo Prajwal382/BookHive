@@ -48,21 +48,3 @@ exports.addBookToToRead = async (req, res) => {
   }
 };
 
-exports.removeBookFromToRead = async (req, res) => {
-  try {
-    const { userId, googleBookId } = req.params;
-    const updated = await ToRead.findOneAndUpdate(
-      { userId },
-      { $pull: { books: { googleBookId } } },
-      { new: true }
-    );
-
-    if (!updated) {
-      return res.status(404).json({ message: 'To-read list not found for user' });
-    }
-
-    res.json(updated);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-};
