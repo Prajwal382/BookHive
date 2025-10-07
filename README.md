@@ -65,6 +65,44 @@ Current sprint features:
 
 ## Contributions
 
+# BookHive Project
+
+## Team Contributions
+
+**Aevin**: "Provided users a 'To Read' list to track books and add them directly from search results"
+
+  - [Bitbucket commit link 1](<Commit link>)  
+  - [Bitbucket commit link 2](<Commit link>)  
+
+<br />
+
+**Nirajan**: "[Brief description of feature or contribution]"
+
+  - [Bitbucket commit link 1](<Commit link>)  
+  - [Bitbucket commit link 2](<Commit link>)  
+
+<br />
+
+**Prajwal**: "[Brief description of feature or contribution]"
+
+  - [Bitbucket commit link 1](<Commit link>)  
+  - [Bitbucket commit link 2](<Commit link>)  
+
+<br />
+
+**Alan**: "[Brief description of feature or contribution]"
+
+  - [Bitbucket commit link 1](<Commit link>)  
+  - [Bitbucket commit link 2](<Commit link>)  
+
+<br />
+
+**Prashant**: "[Brief description of feature or contribution]"
+
+  - [Bitbucket commit link 1](<Commit link>)  
+  - [Bitbucket commit link 2](<Commit link>)  
+
+<br />
 
 ---
 
