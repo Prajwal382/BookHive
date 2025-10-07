@@ -69,7 +69,7 @@ Current sprint features:
 
   - `Jira Task: Aevin - Implement backend API to fetch 'To Read' list`  
     - [KAN-7](https://cs3398-hutts-fall.atlassian.net/browse/KAN-7), 
-    [Bitbucket Commit](https://bitbucket.org/cs3398-hutts-f25/swe_project/branch/KAN-7-implement-backend-api-fetch-to-read)
+    [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/swe_project/branch/KAN-7-implement-backend-api-fetch-to-read)
   - `Jira Task: Aevin - Implement backend API endpoint to remove a book from 'To Read' and add to collections`  
     - [KAN-13](https://cs3398-hutts-fall.atlassian.net/browse/KAN-13), 
     [Bitbucket](https://bitbucket.org/cs3398-huts-f25/swe_project/branch/KAN-13-implement-backend-api-endpoint-create-endpoint-to-remove-a-book-from-to-read-and-add-to-collections)
