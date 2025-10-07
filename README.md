@@ -67,8 +67,9 @@ Current sprint features:
 
 **Aevin**: "Provided users a 'To Read' list to track books and add them directly from search results"
 
-  - [Bitbucket commit link 1](<Commit link>)  
-  - [Bitbucket commit link 2](<Commit link>)  
+  - `Jira Task: Aevin - Implement backend API to fetch 'To Read' list`  
+  - [KAN-7](https://cs3398-hutts-fall.atlassian.net/browse/KAN-7), 
+    [Bitbucket](https://bitbucket.org/cs3398-f25/swe_project/branch/KAN-7-implement-backend-api-fetch-to-read)
 
 <br />
 
