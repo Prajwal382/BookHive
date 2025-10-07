@@ -65,7 +65,7 @@ Current sprint features:
 
 ## Contributions
 
-###Sprint 1
+### Sprint 1
 
 **Aevin**: "Provided users a 'To Read' list to track books and add them directly from search results"
 
