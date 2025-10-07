@@ -65,10 +65,6 @@ Current sprint features:
 
 ## Contributions
 
-# BookHive Project
-
-## Team Contributions
-
 **Aevin**: "Provided users a 'To Read' list to track books and add them directly from search results"
 
   - [Bitbucket commit link 1](<Commit link>)  
