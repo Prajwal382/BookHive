@@ -89,6 +89,37 @@ class ReviewService {
     
     return review;
   }
+
+  /**
+   * List reviews by user or book
+   * @param {string} userId - Optional user filter
+   * @param {string} googleBookId - Optional book filter
+   * @returns {Promise<Array>} List of reviews
+   */
+  async listReviews(userId, googleBookId) {
+    if (!userId && !googleBookId) {
+      throw new Error('userId or googleBookId is required');
+    }
+
+    return ReviewRepo.find({ 
+      userId, 
+      googleBookId, 
+      limit: 50 
+    });
+  }
+
+  /**
+   * Get all reviews for a specific book
+   * @param {string} googleBookId 
+   * @returns {Promise<Array>} List of reviews
+   */
+  async getReviewsByBook(googleBookId) {
+    if (!googleBookId) {
+      throw new Error('googleBookId is required');
+    }
+
+    return ReviewRepo.findByBook(googleBookId, 100);
+  }
 }
 
 module.exports = new ReviewService();
