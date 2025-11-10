@@ -1,0 +1,65 @@
+// backend/services/ReviewService.js
+const ReviewRepo = require('../repositories/ReviewRepository');
+const Collection = require('../models/Collection');
+const NotificationService = require('./NotificationService');
+
+/**
+ * Service for Review business logic
+ * Delegates database operations to ReviewRepository
+ */
+class ReviewService {
+
+  // ============= VALIDATION METHODS =============
+
+  /**
+   * Validate required fields for review creation
+   */
+  validateRequiredFields(userId, googleBookId, rating) {
+    if (!userId || !googleBookId || !rating) {
+      throw new Error('userId, googleBookId, and rating are required');
+    }
+  }
+
+  /**
+   * Validate rating is within acceptable range
+   */
+  validateRating(rating) {
+    if (rating < 1 || rating > 5) {
+      throw new Error('Rating must be between 1 and 5');
+    }
+  }
+
+  /**
+   * Validate book exists in user's collection and return book title
+   * @returns {Promise<string>} - Book title
+   */
+  async validateBookInCollection(userId, googleBookId) {
+    const collection = await Collection.findOne({ 
+      userId, 
+      'books.googleBookId': googleBookId 
+    });
+    
+    if (!collection) {
+      throw new Error('Book must be in your collection to review');
+    }
+    
+    const book = collection.books.find(b => b.googleBookId === googleBookId);
+    return book?.title || 'this book';
+  }
+
+  /**
+   * Check if user has already reviewed this book
+   */
+  async checkDuplicateReview(userId, googleBookId) {
+    const exists = await ReviewRepo.exists(userId, googleBookId);
+    if (exists) {
+      throw new Error('You have already reviewed this book');
+    }
+  }
+
+  // ============= BUSINESS METHODS (coming in next commits) =============
+
+}
+
+module.exports = new ReviewService();
+module.exports.ReviewService = ReviewService; // for tests/DI
