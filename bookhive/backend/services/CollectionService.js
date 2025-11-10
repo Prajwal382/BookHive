@@ -28,6 +28,40 @@ class CollectionService {
     }
   }
 
+  /**
+   * Add a book to user's collection
+   * @param {string} userId 
+   * @param {Object} bookData - Book information
+   * @returns {Promise<Object>} Updated collection
+   */
+  async addBookToCollections(userId, bookData) {
+    const { googleBookId, title, authors = [], thumbnail, categories = [] } = bookData;
+
+    // Validate required fields
+    this.validateBookData(googleBookId, title);
+
+    // Check if book already exists
+    const exists = await CollectionRepo.bookExists(userId, googleBookId);
+    if (exists) {
+      // Return existing collection without error
+      return this.getCollectionsList(userId);
+    }
+
+    // Add book to collection
+    const collection = await CollectionRepo.addBook(userId, { 
+      googleBookId, 
+      title, 
+      authors, 
+      thumbnail, 
+      categories 
+    });
+
+    // Notify user
+    await NotificationService.createBookAddedToCollectionNotification(userId, title);
+
+    return collection;
+  }
+
 }
 
 module.exports = new CollectionService();
