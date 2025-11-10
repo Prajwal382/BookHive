@@ -120,6 +120,37 @@ class ReviewService {
 
     return ReviewRepo.findByBook(googleBookId, 100);
   }
+
+  /**
+   * Delete a review and notify user
+   * @param {string} reviewId 
+   * @param {string} userId - For ownership verification
+   * @returns {Promise<Object>} Deletion result
+   */
+  async deleteReview(reviewId, userId) {
+    // Get review first to extract book info
+    const review = await ReviewRepo.findById(reviewId);
+
+    if (!review) {
+      throw new Error('Review not found');
+    }
+
+    // Get book title for notification
+    const collection = await Collection.findOne({ 
+      userId: review.userId, 
+      'books.googleBookId': review.googleBookId 
+    });
+    const book = collection?.books.find(b => b.googleBookId === review.googleBookId);
+    const bookTitle = book?.title || 'a book';
+
+    // Delete review
+    await ReviewRepo.deleteById(reviewId);
+
+    // Notify user
+    await NotificationService.createReviewDeletedNotification(review.userId, bookTitle);
+
+    return { message: 'Review deleted', bookTitle };
+  }
 }
 
 module.exports = new ReviewService();
