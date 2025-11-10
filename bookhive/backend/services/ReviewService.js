@@ -57,8 +57,38 @@ class ReviewService {
     }
   }
 
-  // ============= BUSINESS METHODS (coming in next commits) =============
+// ============= BUSINESS METHODS =============
 
+  /**
+   * Create a new review
+   * @param {string} userId 
+   * @param {string} googleBookId 
+   * @param {number} rating 
+   * @param {string} comment 
+   * @returns {Promise<Object>} Created review
+   */
+  async createReview(userId, googleBookId, rating, comment) {
+    // Validation
+    this.validateRequiredFields(userId, googleBookId, rating);
+    this.validateRating(rating);
+    
+    // Business rules
+    const bookTitle = await this.validateBookInCollection(userId, googleBookId);
+    await this.checkDuplicateReview(userId, googleBookId);
+    
+    // Create review via repository
+    const review = await ReviewRepo.create({ 
+      userId, 
+      googleBookId, 
+      rating, 
+      comment 
+    });
+    
+    // Notify user
+    await NotificationService.createReviewNotification(userId, bookTitle, rating);
+    
+    return review;
+  }
 }
 
 module.exports = new ReviewService();
