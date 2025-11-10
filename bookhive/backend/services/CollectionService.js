@@ -62,6 +62,47 @@ class CollectionService {
     return collection;
   }
 
+  /**
+   * Update book status in collection
+   * @param {string} userId 
+   * @param {string} googleBookId 
+   * @param {string} newStatus 
+   * @returns {Promise<Object>} Updated collection
+   */
+  async updateBookStatus(userId, googleBookId, newStatus) {
+    // Validate status using StatusManager
+    StatusManager.validateStatus(newStatus);
+    
+    // Check if collection exists
+    const collection = await CollectionRepo.findByUserId(userId);
+    if (!collection) {
+      throw new Error('Collection not found');
+    }
+    
+    // Check if book exists in collection
+    const book = collection.books.find(b => b.googleBookId === googleBookId);
+    if (!book) {
+      throw new Error('Book not found in collection');
+    }
+    
+    // Update status via repository
+    const updatedCollection = await CollectionRepo.updateBookStatus(
+      userId, 
+      googleBookId, 
+      newStatus
+    );
+    
+    // Notify with proper label
+    const statusLabel = StatusManager.getStatusLabel(newStatus);
+    await NotificationService.createStatusChangeNotification(
+      userId, 
+      book.title, 
+      statusLabel
+    );
+    
+    return updatedCollection;
+  }
+
 }
 
 module.exports = new CollectionService();
