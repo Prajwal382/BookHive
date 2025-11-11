@@ -96,16 +96,18 @@ const loginUser= async (req, res) => {
             return res.status(400).json({error: 'Invalid username/email or password!!'});
         }
 
-        // Recalculate isMinor status on login in case user's birthday passed
-        user.isMinor = user.calculateIsMinor();
-        await user.save();
+        // Recalculate isMinor status on login if dateOfBirth exists
+        if (user.dateOfBirth) {
+            user.isMinor = user.calculateIsMinor();
+            await user.save();
+        }
 
         const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
         res.json({ 
             message: 'Login successful', 
             token,
-            isMinor: user.isMinor,
+            isMinor: user.isMinor || false,
             userId: user._id,
             username: user.username
         });
