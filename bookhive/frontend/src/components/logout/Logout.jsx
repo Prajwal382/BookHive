@@ -1,7 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { LogOut } from 'lucide-react';
 import './Logout.css';
+import { useNavigate } from 'react-router-dom';
 const Logout = () => {
     const [showConfirm, setShowConfirm] = useState(false);
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+      localStorage.removeItem('token');
+      navigate('/home', { replace: true });
+    };
     return (
         <>
             <button
