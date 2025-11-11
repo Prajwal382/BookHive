@@ -25,7 +25,7 @@ const Logout = () => {
                     <>
                         <div className="logout-overlay" onClick={() => setShowConfirm(false)} />
                         <div className="logout-modal">
-                            <h3>Confirm Logout</h3>
+                            <h3>Confirm Logout?</h3>
                             <p>Are you sure you want to logout?</p>
                             <div className="logout-actions">
                                 <button onClick={handleLogout} className="btn-yes">
