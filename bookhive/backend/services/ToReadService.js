@@ -71,7 +71,7 @@ class ToReadService {
    * 
    * @param {string} userId 
    * @param {Object} bookData 
-   * @returns {Promise<Object>} Updated to-read list
+   * @returns {Promise<Object>} Updated to-read list with isNewAddition flag
    */
   async addBookToToRead(userId, bookData) {
     const { googleBookId, title, authors = [], thumbnail, categories = [] } = bookData;
@@ -89,7 +89,8 @@ class ToReadService {
     const inToRead = await ToReadRepo.bookExists(userId, googleBookId);
     if (inToRead) {
       // Return existing list without error (idempotent)
-      return this.getToReadList(userId);
+      const list = await this.getToReadList(userId);
+      return { list, isNewAddition: false };
     }
 
     // Add book to to-read list
@@ -104,7 +105,7 @@ class ToReadService {
       bookTitle: title,
     });
 
-    return list;
+    return { list, isNewAddition: true };
   }
 
   /**

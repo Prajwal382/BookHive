@@ -11,10 +11,8 @@ const clamp = (v, min, max, d) => {
 exports.getToReadList = async (req, res) => {
   try {
     const userId = req.params.userId;
-    console.log('Searching for userId:', `"${userId}"`);
 
     const list = await ToReadService.getToReadList(userId);
-    console.log('Service returned:', list);
 
     res.status(200).json(list);
   } catch (err) {
@@ -46,11 +44,11 @@ exports.addBookToToRead = async (req, res) => {
     const userId = req.params.userId;
     const bookData = req.body;
 
-    const list = await ToReadService.addBookToToRead(userId, bookData);
+    const result = await ToReadService.addBookToToRead(userId, bookData);
 
-    // Service returns existing list if duplicate, so status depends on that
-    const statusCode = list.message ? 200 : 201;
-    res.status(statusCode).json(list);
+    // Clear status code logic based on explicit flag
+    const statusCode = result.isNewAddition ? 201 : 200;
+    res.status(statusCode).json(result.list);
   } catch (err) {
     console.error('addBookToToRead error:', err);
     
