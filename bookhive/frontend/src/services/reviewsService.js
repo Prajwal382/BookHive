@@ -67,6 +67,19 @@ export const getReviewsByBook = async (googleBookId) => {
   }
 };
 
+export const getReviewsByUser = async (userId) => {
+  try {
+    const response = await api.get(`/reviews`, {
+      params: { userId },
+      headers: getAuthHeaders()
+    });
+    return response.data || [];
+  } catch (error) {
+    console.error('Get user reviews failed:', error);
+    throw error.response?.data?.error || 'Failed to fetch user reviews';
+  }
+};
+
 export const calculateAverageRating = (reviews) => {
   if (!reviews || reviews.length === 0) return 0;
   const sum = reviews.reduce((acc, review) => acc + (review.rating || 0), 0);
