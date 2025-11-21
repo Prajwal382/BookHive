@@ -57,6 +57,24 @@ class ReviewService {
     }
   }
 
+  /**
+   * Validate ownership of review
+   * @throws {Error} if user doesn't own the review
+   */
+  async validateOwnership(reviewId, userId) {
+    const review = await ReviewRepo.findById(reviewId);
+    
+    if (!review) {
+      throw new Error('Review not found');
+    }
+    
+    if (review.userId.toString() !== userId.toString()) {
+      throw new Error('You can only edit or delete your own reviews');
+    }
+    
+    return review;
+  }
+
 // ============= BUSINESS METHODS =============
 
   /**
@@ -88,6 +106,42 @@ class ReviewService {
     await NotificationService.createReviewNotification(userId, bookTitle, rating);
     
     return review;
+  }
+
+  /**
+   * Update an existing review
+   * @param {string} reviewId 
+   * @param {string} userId - For ownership verification
+   * @param {number} rating - New rating
+   * @param {string} comment - New comment
+   * @returns {Promise<Object>} Updated review
+   */
+  async updateReview(reviewId, userId, rating, comment) {
+    // Validate ownership first
+    await this.validateOwnership(reviewId, userId);
+    
+    // Validate new rating if provided
+    if (rating !== undefined) {
+      this.validateRating(rating);
+    }
+    
+    // Build update object
+    const updateData = {};
+    if (rating !== undefined) updateData.rating = rating;
+    if (comment !== undefined) updateData.comment = comment;
+    
+    if (Object.keys(updateData).length === 0) {
+      throw new Error('No fields to update');
+    }
+    
+    // Update review via repository
+    const updatedReview = await ReviewRepo.updateById(reviewId, updateData);
+    
+    if (!updatedReview) {
+      throw new Error('Failed to update review');
+    }
+    
+    return updatedReview;
   }
 
   /**
@@ -128,12 +182,8 @@ class ReviewService {
    * @returns {Promise<Object>} Deletion result
    */
   async deleteReview(reviewId, userId) {
-    // Get review first to extract book info
-    const review = await ReviewRepo.findById(reviewId);
-
-    if (!review) {
-      throw new Error('Review not found');
-    }
+    // Validate ownership first
+    const review = await this.validateOwnership(reviewId, userId);
 
     // Get book title for notification
     const collection = await Collection.findOne({ 
