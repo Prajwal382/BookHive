@@ -27,6 +27,36 @@ export const createReview = async (userId, googleBookId, rating, comment) => {
   }
 };
 
+export const updateReview = async (reviewId, userId, rating, comment) => {
+  try {
+    const response = await api.put(
+      `/reviews/${reviewId}`,
+      { userId, rating, comment },
+      { headers: getAuthHeaders() }
+    );
+    return response.data;
+  } catch (error) {
+    console.error('Update review failed:', error);
+    throw error.response?.data?.error || 'Failed to update review';
+  }
+};
+
+export const deleteReview = async (reviewId, userId) => {
+  try {
+    const response = await api.delete(
+      `/reviews/${reviewId}`,
+      { 
+        data: { userId },
+        headers: getAuthHeaders() 
+      }
+    );
+    return response.data;
+  } catch (error) {
+    console.error('Delete review failed:', error);
+    throw error.response?.data?.error || 'Failed to delete review';
+  }
+};
+
 export const getReviewsByBook = async (googleBookId) => {
   try {
     const response = await api.get(`/reviews/${googleBookId}`);
