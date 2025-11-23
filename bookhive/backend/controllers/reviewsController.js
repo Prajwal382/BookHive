@@ -4,9 +4,14 @@ const ReviewService = require('../services/ReviewService');
 // Create a review (only for books in Collection)
 exports.createReview = async (req, res) => {
   try {
-    const { userId, googleBookId, rating, comment } = req.body;
+    const { userId, googleBookId, rating, comment, authorName } = req.body;
     
-    const review = await ReviewService.createReview(userId, googleBookId, rating, comment);
+    // Validate authorName
+    if (!authorName) {
+      return res.status(400).json({ error: 'authorName is required' });
+    }
+    
+    const review = await ReviewService.createReview(userId, googleBookId, rating, comment, authorName);
     
     res.status(201).json(review);
   } catch (err) {

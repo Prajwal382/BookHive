@@ -14,9 +14,9 @@ class ReviewService {
   /**
    * Validate required fields for review creation
    */
-  validateRequiredFields(userId, googleBookId, rating) {
-    if (!userId || !googleBookId || !rating) {
-      throw new Error('userId, googleBookId, and rating are required');
+  validateRequiredFields(userId, googleBookId, rating, authorName) {
+    if (!userId || !googleBookId || !rating || !authorName) {
+      throw new Error('userId, googleBookId, rating, and authorName are required');
     }
   }
 
@@ -83,11 +83,12 @@ class ReviewService {
    * @param {string} googleBookId 
    * @param {number} rating 
    * @param {string} comment 
+   * @param {string} authorName 
    * @returns {Promise<Object>} Created review
    */
-  async createReview(userId, googleBookId, rating, comment) {
+  async createReview(userId, googleBookId, rating, comment, authorName) {
     // Validation
-    this.validateRequiredFields(userId, googleBookId, rating);
+    this.validateRequiredFields(userId, googleBookId, rating, authorName);
     this.validateRating(rating);
     
     // Business rules
@@ -99,7 +100,8 @@ class ReviewService {
       userId, 
       googleBookId, 
       rating, 
-      comment 
+      comment,
+      authorName
     });
     
     // Notify user
