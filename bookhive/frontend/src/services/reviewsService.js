@@ -13,11 +13,11 @@ const getAuthHeaders = () => {
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
-export const createReview = async (userId, googleBookId, rating, comment) => {
+export const createReview = async (userId, googleBookId, rating, comment, authorName) => {
   try {
     const response = await api.post(
       '/reviews', 
-      { userId, googleBookId, rating, comment },
+      { userId, googleBookId, rating, comment, authorName },
       { headers: getAuthHeaders() }
     );
     return response.data;

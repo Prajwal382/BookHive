@@ -6,7 +6,7 @@ import { createReview, getReviewsByUser } from "../../services/reviewsService";
  * Handles review state and submission logic
  * Fetches existing reviews on mount to prevent duplicates
  */
-export const useReviews = (userId) => {
+export const useReviews = (userId, authorName) => {
   // Review state for each book (keyed by googleBookId)
   const [reviewData, setReviewData] = useState({});
   const [loadingReviews, setLoadingReviews] = useState(true);
@@ -68,8 +68,13 @@ export const useReviews = (userId) => {
       return;
     }
 
+    if (!authorName) {
+      alert("Author name is required");
+      return;
+    }
+
     try {
-      await createReview(userId, googleBookId, review.rating, review.comment.trim());
+      await createReview(userId, googleBookId, review.rating, review.comment.trim(), authorName);
 
       setReviewData((prev) => ({
         ...prev,
