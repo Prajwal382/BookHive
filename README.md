@@ -346,7 +346,7 @@ npm run dev
 
 ## **Project Status**
 
-Project is: *In Progress (Sprint 1\)*
+Project is done.
 
 ---
 
