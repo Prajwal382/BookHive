@@ -307,6 +307,21 @@ For example, the genre section required defining 12 different genres with the sa
 - **Jira Task:** Nirajan – Implemented Post likes and UI polishing of group post.
   ◦ [KAN-106 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-106), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/swe_project/branch/KAN-106-implementation-post-likes-and-reply-likes-and-ui-polishing-of-group-post)
 
+  **Prashant Panta:** "Completely redesigned the BookHive's UI with a black and golden theme. Implemented horizontal infinite scroll for Trending/Recommendations. Refactored HomePage into smaller, reusable components (TrendingWidget, CurrentlyReadingWidget). Added unit tests for trending and genre systems with 80%+ coverage across 15+ test cases."
+
+  - **Jira Task:** Prashant - Implement horizontal infinite scroll for homepage sections
+  ◦ [KAN-95 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-95), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-95-implement-horizontal-infinite-scroll-for-homepage)
+
+ - **Jira Task:** Prashant - Refactor HomePage into smaller reusable components (Part 1)
+  ◦ [KAN-96 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-96), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-96-refactor-homepage-into-smaller-components-1)
+
+   - **Jira Task:** Prashant - Enhance navbar and other remaining UI and frontend
+  ◦ [KAN-97 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-97), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-97-enhance-navbar-and-other-remainining-UI)
+
+  - **Jira Task:** Prashant - Unit Tests - Trending and Genre System (3 Test Suites)
+  ◦ [KAN-98 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-98), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-98-unit-tests---trending-and-genre-section)
+
+
 ---
 ## Setup
 Dependencies: Listed in `package.json`.
