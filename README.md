@@ -233,6 +233,29 @@ For example, the genre section required defining 12 different genres with the sa
 
 ## Sprint 3 — Contributions
 
+**Aevin Tweedie:** "Refactored backend architecture following SOLID principles, implemented re-reading status and favorites display in profile page, enhanced user review functionality, and created comprehensive unit tests for controllers."
+
+- **Jira Task:** Aevin – Plan Unit Tests for Controllers  
+  ◦ [KAN-114 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-114), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-114-plan-unit-tests-for-controllers)
+
+- **Jira Task:** Aevin – Implement Unit Tests for Controllers  
+  ◦ [KAN-87 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-87), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-87-implement-unit-tests-for-controllers)
+
+- **Jira Task:** Aevin – Edit and delete own reviews  
+  ◦ [KAN-64 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-64), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-64-edit-and-delete-own-reviews-description)
+
+- **Jira Task:** Aevin – Add Collection Status (re-reading)  
+  ◦ [KAN-86 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-86), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-86-add-collection-status-rereading)
+
+- **Jira Task:** Aevin – Refactor Controllers  
+  ◦ [KAN-85 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-85), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-85-refactor-controllers-profile-form)
+
+- **Jira Task:** Aevin – Refactor Profile Form  
+  ◦ [KAN-112 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-112), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-112-refactor-profile-form)
+
+- **Jira Task:** Aevin – Implement Favorite Books Feature  
+  ◦ [KAN-102 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-102), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/%7Bdd333c49-f0be-4608-8d77-899e79fb7944%7D/branch/KAN-102-implement-favorite-books-feature)
+
 **Prajwal Kunwar:** "Implemented age verification during registration, mature content warnings for minors accessing adult-rated books, comprehensive unit testing with automated reporting, and extended the notification system to include profile update notifications."
 
 - **Jira Task:** Prajwal – Implement age verification during user registration  
@@ -284,40 +307,6 @@ For example, the genre section required defining 12 different genres with the sa
 - **Jira Task:** Nirajan – Implemented Post likes and UI polishing of group post.
   ◦ [KAN-106 (Jira)](https://cs3398-hutts-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-106), [Bitbucket](https://bitbucket.org/cs3398-hutts-f25/swe_project/branch/KAN-106-implementation-post-likes-and-reply-likes-and-ui-polishing-of-group-post)
 
-
-  
-
-
-### Next Sprint(3) Goals
-- **Nirajan**
-  - **Route protection:"** Protect the routes and ensure UX order.(first landing page, then login page, then other features.)
-  - **Book-based groups & discussions:** Will work on reply-to-post, like to post features.
-  - **AI-integration search:** Look for ways to integrate AI (chatbot) into app.
-- **Prajwal**
-  - **Updating Notification System:** Will try to get notifications for possibly any changes that are made in the site.
-  - **Make website dynamic:** Some of the code is still hardcoded, so will make the site dymanic.
-  - **Improvement in UI:** The UI for our project can be made more appealing.
-
-- **Aevin**
-  - **Refactor user-related features:** Clean up Collections, Profile, and To-Read codebases - optimize backend endpoints, improve frontend component structure, and add better error handling and documentation.
-
-  - **Enhance review display and validation:** Improve review submission feedback, add edit/delete functionality for user reviews, and refine the average rating calculation display.
-  
-  - **Integrate Collections with auth and recommendations:** Fix JWT/session issues with Nirajan's route protection and connect Collections data to Alan's recommendation system.
-
-- **Alan**  
-  - **Improve on Book Recommendations** Modify or extend the recommendation feature so that it also includes as input books from the user's currently reading and finished collections.
-  - **Add recommended books** Include a button functionality to the recommended book cards so they can be added to the user's To-Read collection
-  - **Add a recommended books page** Include a page on the website where more recommended books can be listed instead of just the 9 shown on the home page.
-  - **Make recommendations dynamic** Some fo the code for books recommendation are hard coded for userID. Will make the feature dynamic.
-
-- **Prashant**
-  - **Section UI Formatting** I will implement the proper flex UI design in the books you might love section, right now it goes long down to the bottom.
-
-  - **Add a different pop up section for trending page** Right now we can only see 5 trending books on trending now, create another pop up which will let us see more books 
-
-  - **Friend's Interaction on Home Page** Right now the home page doesnt have friend's interaction, so try to add what your friends are doing (Athough everyone must make some contributions to make this task happen)
-  
 ---
 ## Setup
 Dependencies: Listed in `package.json`.
